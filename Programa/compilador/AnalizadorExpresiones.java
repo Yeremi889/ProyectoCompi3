@@ -148,8 +148,26 @@ public class AnalizadorExpresiones {
             return Expr.error(linea, columna);
         }
         // la division decimal siempre devuelve float, la entera (//) devuelve int
+        if (operador.equals("/") && a == Tipo.INT) {
+            // con int, primero se convierten los dos operandos a float (ampliacion de tipo,
+            // como en la presentacion de comprobacion de tipos):  t3 = (float) t1
+            izquierda = aFloat(izquierda);
+            derecha = aFloat(derecha);
+        }
         Tipo resultado = operador.equals("/") ? Tipo.FLOAT : a;
         return operacion(resultado, izquierda, operador, derecha, linea, columna);
+    }
+
+    /*
+     * aFloat - Conversion explicita de un int a float en el codigo intermedio.
+     * SALIDA  : Expr float con el codigo del operando mas  t2 = (float) t1
+     */
+    private Expr aFloat(Expr operando) {
+        Expr resultado = new Expr(Tipo.FLOAT, operando.linea, operando.columna);
+        resultado.codigo.addAll(codigo(operando));
+        resultado.dir = generador.nuevoTemporal();
+        resultado.codigo.add(resultado.dir + " = (float) " + dir(operando));
+        return resultado;
     }
 
     /* operacion - Junta el codigo de los dos operandos y agrega t = a op b */
