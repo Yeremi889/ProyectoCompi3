@@ -1,0 +1,48 @@
+| ===== PRUEBA MIPS 5: read, write, cadenas con tildes y escapes, globales con expresiones =====
+| La entrada esta en m05_entrada_salida.entrada (en QtSpim se escribe en la consola)
+val int base Ͱ 2 + 3 * 4 »
+val float factor Ͱ 10 / 4 »
+val boolean bandera Ͱ ʃ: base :ʅ > ʃ: 10 :ʅ »
+val int lista ʃ:3:ʅ »
+
+void principal є: :э ¿:
+    write є: "Variables globales:\n" :э »
+    write є: base :э » write є: "\n" :э »
+    write є: factor :э » write є: "\n" :э »
+    write є: bandera :э » write є: "\n" :э »
+
+    write є: "Indique un numero: " :э »
+    val int n »
+    read є: n :э »
+    write є: "El doble es " :э »
+    n Ͱ n * 2 »
+    write є: n :э » write є: "\n" :э »
+
+    write є: "Indique un flotante: " :э »
+    val float f »
+    read є: f :э »
+    f Ͱ f / 2.0 »
+    write є: f :э » write є: "\n" :э »
+
+    write є: "Indique tres numeros: " :э »
+    for є: val int i Ͱ 0 » ʃ: i :ʅ < ʃ: 3 :ʅ » i++ :э ¿:
+        read є: lista ʃ: i :ʅ :э »
+    :?
+    val int total Ͱ lista ʃ: 0 :ʅ + lista ʃ: 1 :ʅ + lista ʃ: 2 :ʅ »
+    write є: total :э » write є: "\n" :э »
+
+    write є: "Indique una letra: " :э »
+    val char letra »
+    read є: letra :э »
+    val boolean esS Ͱ ʃ: letra :ʅ == ʃ: 's' :ʅ »
+    write є: esS :э » write є: "\n" :э »
+
+    | cadenas con tildes, tabulador y comillas
+    write є: "Adiós, compañero\n" :э »
+    write є: "a\tb\n" :э »
+    val string s Ͱ "texto con | y ¡ y » adentro" »
+    write є: s :э » write є: "\n" :э »
+    write є: -5 :э » write є: "\n" :э »
+    write є: -2.25 :э » write є: "\n" :э »
+    write є: true :э » write є: "\n" :э »
+:?

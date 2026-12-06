@@ -1,0 +1,125 @@
+int_suma:
+param_int a
+param_int b
+t1 = a
+t2 = b
+t3 = t1 + t2
+return t3
+int_suma_end
+
+float_calcular:
+param_float x
+param_float y
+t1 = x
+t2 = y
+t3 = t1 * t2
+t4 = 2.5
+t5 = t3 + t4
+return t5
+float_calcular_end
+
+void_main:
+p = 3
+q = 4
+t1 = p
+param t1
+t2 = q
+param t2
+t3 = call suma, 2
+x = t3
+print x
+print "\n"
+t1 = x
+t2 = 1
+t3 = t1 + t2
+param t3
+t4 = q
+t5 = 2
+t6 = t4 * t5
+param t6
+t7 = call suma, 2
+x = t7
+print x
+print "\n"
+t8 = 2.0
+param t8
+t9 = 3.0
+param t9
+t10 = call calcular, 2
+print t10
+print "\n"
+t1 = x
+t2 = p
+t3 = t1 > t2
+if t3 goto if_true
+goto if_false
+if_true:
+t4 = 1
+a = t4
+goto if_end
+if_false:
+t5 = 2
+a = t5
+if_end:
+print a
+print "\n"
+i = 0
+n = 5
+while:
+t1 = i
+t2 = n
+t3 = t1 < t2
+if t3 goto while_body
+goto while_end
+while_body:
+t4 = i
+t5 = 1
+t6 = t4 + t5
+i = t6
+goto while
+while_end:
+print i
+print "\n"
+j = 0
+do:
+t1 = j
+t2 = 1
+t3 = t1 + t2
+j = t3
+while_do:
+t4 = j
+t5 = n
+t6 = t4 < t5
+if t6 goto do
+do_end:
+print j
+print "\n"
+t1 = j
+t2 = -t1
+y = t2
+print y
+print "\n"
+t1 = x
+t2 = 0
+t3 = t1 > t2
+t4 = y
+t5 = 0
+t6 = t4 != t5
+t7 = t3 λ t6
+print t7
+print "\n"
+t8 = Σ t7
+print t8
+print "\n"
+r = x ^ 2
+print r
+print "\n"
+t1 = i
+t2 = arr[t1]
+t3 = 7
+t4 = i
+arr[t4] = t3
+t5 = arr[t4]
+print t5
+print "\n"
+void_main_end

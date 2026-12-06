@@ -1,0 +1,103 @@
+| ===== PRUEBA MIPS 2: relacionales, logicas, if/elif/else, while, for y break =====
+void principal є: :э ¿:
+    val string nl Ͱ "\n" »
+    val int a Ͱ 3 »
+    val int b Ͱ 7 »
+    val float x Ͱ 2.5 »
+    val float y Ͱ 2.5 »
+    val boolean r »
+
+    | relacionales int, float y char
+    r Ͱ ʃ: a :ʅ < ʃ: b :ʅ »
+    write є: r :э » write є: nl :э »
+    r Ͱ ʃ: a :ʅ >= ʃ: b :ʅ »
+    write є: r :э » write є: nl :э »
+    r Ͱ ʃ: a + 4 :ʅ == ʃ: b :ʅ »
+    write є: r :э » write є: nl :э »
+    r Ͱ ʃ: x :ʅ == ʃ: y :ʅ »
+    write є: r :э » write є: nl :э »
+    r Ͱ ʃ: x :ʅ != ʃ: y :ʅ »
+    write є: r :э » write є: nl :э »
+    r Ͱ ʃ: x :ʅ > ʃ: 1.0 :ʅ »
+    write є: r :э » write є: nl :э »
+    r Ͱ ʃ: x :ʅ <= ʃ: 2.0 :ʅ »
+    write є: r :э » write є: nl :э »
+    r Ͱ ʃ: x :ʅ >= ʃ: 2.5 :ʅ »
+    write є: r :э » write є: nl :э »
+    r Ͱ ʃ: 'a' :ʅ != ʃ: 'b' :ʅ »
+    write є: r :э » write є: nl :э »
+
+    | logicas: λ (y), θ (o), Σ (no)
+    val boolean t Ͱ true »
+    val boolean f Ͱ false »
+    r Ͱ є: t :э λ є: f :э »
+    write є: r :э » write є: nl :э »
+    r Ͱ є: t :э θ є: f :э »
+    write є: r :э » write є: nl :э »
+    r Ͱ Σ є: f :э »
+    write є: r :э » write є: nl :э »
+    r Ͱ є: ʃ: a :ʅ < ʃ: b :ʅ :э λ є: ʃ: x :ʅ == ʃ: y :ʅ :э »
+    write є: r :э » write є: nl :э »
+
+    | if / elif / else
+    for є: val int i Ͱ 0 » ʃ: i :ʅ < ʃ: 3 :ʅ » i++ :э ¿:
+        if є: ʃ: i :ʅ == ʃ: 0 :ʅ :э ¿:
+            write є: "cero" :э »
+        :?
+        elif є: ʃ: i :ʅ == ʃ: 1 :ʅ :э ¿:
+            write є: "uno" :э »
+        :?
+        else ¿:
+            write є: "otro" :э »
+        :?
+        write є: nl :э »
+    :?
+
+    | while con break: duplica hasta pasar de 50
+    val int n Ͱ 1 »
+    while є: true :э ¿:
+        n Ͱ n * 2 »
+        if є: ʃ: n :ʅ > ʃ: 50 :ʅ :э ¿:
+            break »
+        :?
+    :?
+    write є: n :э » write є: nl :э »
+
+    | while normal: suma de 1 a 10
+    val int suma Ͱ 0 »
+    val int k Ͱ 1 »
+    while є: ʃ: k :ʅ <= ʃ: 10 :ʅ :э ¿:
+        suma Ͱ suma + k »
+        k++ »
+    :?
+    write є: suma :э » write є: nl :э »
+
+    | for como en C: con asignacion, sin partes, infinito con break, y anidados
+    val int j »
+    for є: j Ͱ 10 » ʃ: j :ʅ > ʃ: 0 :ʅ » j Ͱ j - 3 :э ¿:
+        write є: j :э » write є: " " :э »
+    :?
+    write є: nl :э »
+    val int m Ͱ 0 »
+    for є: » » :э ¿:
+        m++ »
+        if є: ʃ: m :ʅ == ʃ: 4 :ʅ :э ¿:
+            break »
+        :?
+    :?
+    write є: m :э » write є: nl :э »
+    for є: val int p Ͱ 1 » ʃ: p :ʅ <= ʃ: 3 :ʅ » p++ :э ¿:
+        for є: val int q Ͱ 1 » ʃ: q :ʅ <= ʃ: 3 :ʅ » q++ :э ¿:
+            if є: ʃ: q :ʅ > ʃ: p :ʅ :э ¿:
+                break »
+            :?
+            write є: q :э »
+        :?
+        write є: nl :э »
+    :?
+    | el for no entra si la condicion es falsa desde el inicio
+    for є: val int z Ͱ 5 » ʃ: z :ʅ < ʃ: 0 :ʅ » z++ :э ¿:
+        write є: "nunca" :э »
+    :?
+    write є: "fin" :э » write є: nl :э »
+:?

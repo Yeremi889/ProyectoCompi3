@@ -1,0 +1,25 @@
+int_dot_prod:
+param_int u
+param_int v
+t1 = u
+t2 = v
+t3 = t1 * t2
+t4 = 10
+t5 = t3 + t4
+return t5
+int_dot_prod_end
+
+_func_begin_main:
+p = 0
+a = 6
+b = 7
+t1 = a
+t2 = b
+param t1
+param t2
+t3 = call dot_prod, 2
+p = t3
+print p
+print "\n"
+jump back
+_func_end:

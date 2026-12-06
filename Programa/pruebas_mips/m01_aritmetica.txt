@@ -1,0 +1,87 @@
+| ===== PRUEBA MIPS 1: aritmeticas int y float, precedencia del enunciado, division =====
+| Salida esperada en m01_aritmetica.esperado
+void principal є: :э ¿:
+    val int a Ͱ 17 »
+    val int b Ͱ 5 »
+    val int r »
+    val float x »
+    val string nl Ͱ "\n" »
+
+    | operaciones int basicas
+    r Ͱ a + b »
+    write є: r :э » write є: nl :э »
+    r Ͱ a - b »
+    write є: r :э » write є: nl :э »
+    r Ͱ a * b »
+    write є: r :э » write є: nl :э »
+    r Ͱ a // b »
+    write є: r :э » write є: nl :э »
+    r Ͱ a % b »
+    write є: r :э » write є: nl :э »
+    r Ͱ b ^ 3 »
+    write є: r :э » write є: nl :э »
+
+    | division decimal: / siempre da float
+    x Ͱ a / b »
+    write є: x :э » write є: nl :э »
+    x Ͱ 7 / 2 »
+    write є: x :э » write є: nl :э »
+
+    | precedencia del enunciado: ^, luego + -, luego * / //, y % de ultimo
+    r Ͱ 2 + 3 * 4 »
+    write є: r :э » write є: nl :э »
+    r Ͱ 10 - 4 // 2 »
+    write є: r :э » write є: nl :э »
+    r Ͱ 2 * 3 % 4 »
+    write є: r :э » write є: nl :э »
+    r Ͱ 20 % 7 + 1 »
+    write є: r :э » write є: nl :э »
+    r Ͱ 2 ^ 3 ^ 2 »
+    write є: r :э » write є: nl :э »
+    r Ͱ 2 + 3 ^ 2 »
+    write є: r :э » write є: nl :э »
+    r Ͱ 100 // є: 3 + 2 :э »
+    write є: r :э » write є: nl :э »
+    r Ͱ -3 + 5 »
+    write є: r :э » write є: nl :э »
+    r Ͱ a - -5 »
+    write є: r :э » write є: nl :э »
+    r Ͱ 2 ^ 0 »
+    write є: r :э » write є: nl :э »
+
+    | division entera y residuo con negativos (como en C, se trunca hacia 0)
+    val int n Ͱ -7 »
+    r Ͱ n // 2 »
+    write є: r :э » write є: nl :э »
+    r Ͱ n % 2 »
+    write є: r :э » write є: nl :э »
+
+    | float
+    val float f Ͱ 2.5 »
+    val float g Ͱ 4.0 »
+    x Ͱ f + g »
+    write є: x :э » write є: nl :э »
+    x Ͱ f - g »
+    write є: x :э » write є: nl :э »
+    x Ͱ f * g »
+    write є: x :э » write є: nl :э »
+    x Ͱ g / f »
+    write є: x :э » write є: nl :э »
+    x Ͱ -0.5 »
+    write є: x :э » write є: nl :э »
+    x Ͱ f + g * 2.0 »
+    write є: x :э » write є: nl :э »
+
+    | ++ y -- (posfijos: la expresion vale lo de antes)
+    val int c Ͱ 5 »
+    c++ »
+    write є: c :э » write є: nl :э »
+    r Ͱ c++ + 1 »
+    write є: r :э » write є: nl :э »
+    write є: c :э » write є: nl :э »
+    c-- »
+    write є: c :э » write є: nl :э »
+    val float h Ͱ 1.5 »
+    h++ »
+    write є: h :э » write є: nl :э »
+:?

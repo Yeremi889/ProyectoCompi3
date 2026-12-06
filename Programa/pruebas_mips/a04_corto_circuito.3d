@@ -1,0 +1,27 @@
+void_main:
+y = 7
+x = 50
+    if x < 100 goto L2
+    ifFalse x > 200 goto L1
+    ifFalse x != y goto L1
+L2: x = 0
+L1:
+print x
+print "\n"
+x = 150
+    if x < 100 goto L4
+    ifFalse x > 200 goto L3
+    ifFalse x != y goto L3
+L4: x = 0
+L3:
+print x
+print "\n"
+x = 250
+    if x < 100 goto L6
+    ifFalse x > 200 goto L5
+    ifFalse x != y goto L5
+L6: x = 0
+L5:
+print x
+print "\n"
+void_main_end

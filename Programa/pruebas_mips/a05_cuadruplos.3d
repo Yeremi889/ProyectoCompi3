@@ -1,0 +1,10 @@
+b = 2
+c = 3
+t1 = menos c
+t2 = b * t1
+t3 = menos c
+t4 = b * t3
+t5 = t2 + t4
+a = t5
+print a
+print "\n"

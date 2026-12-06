@@ -1,0 +1,104 @@
+| ===== PRUEBA MIPS 6: programa integral (todo junto) =====
+val int tabla ʃ:10:ʅ »
+val float promedioGlobal »
+val string nl Ͱ "\n" »
+
+| maximo comun divisor recursivo (Euclides)
+int mcd є: int a, int b :э ¿:
+    if є: ʃ: b :ʅ == ʃ: 0 :ʅ :э ¿:
+        return a »
+    :?
+    return mcd є: b, a % b :э »
+:?
+
+| potencia float por multiplicaciones (parametro float y retorno float)
+float potenciaF є: float base, int exp :э ¿:
+    val float r Ͱ 1.0 »
+    while є: ʃ: exp :ʅ > ʃ: 0 :ʅ :э ¿:
+        r Ͱ r * base »
+        exp-- »
+    :?
+    return r »
+:?
+
+| promedio de los primeros n de la tabla global (division decimal con int)
+float promedio є: int n :э ¿:
+    val int s Ͱ 0 »
+    for є: val int i Ͱ 0 » ʃ: i :ʅ < ʃ: n :ʅ » i++ :э ¿:
+        s Ͱ s + tabla ʃ: i :ʅ »
+    :?
+    return s / n »
+:?
+
+| recursion profunda (300 niveles) para probar la pila
+int profundidad є: int n :э ¿:
+    if є: ʃ: n :ʅ == ʃ: 0 :ʅ :э ¿:
+        return 0 »
+    :?
+    return 1 + profundidad є: n - 1 :э »
+:?
+
+| es primo: usa while, break y logica
+boolean esPrimo є: int n :э ¿:
+    if є: ʃ: n :ʅ < ʃ: 2 :ʅ :э ¿:
+        return false »
+    :?
+    val int d Ͱ 2 »
+    val boolean primo Ͱ true »
+    while є: є: ʃ: d * d :ʅ <= ʃ: n :ʅ :э λ є: primo :э :э ¿:
+        if є: ʃ: n % d :ʅ == ʃ: 0 :ʅ :э ¿:
+            primo Ͱ false »
+        :?
+        d++ »
+    :?
+    return primo »
+:?
+
+void principal є: :э ¿:
+    val int r »
+    r Ͱ mcd є: 1071, 462 :э »
+    write є: r :э » write є: nl :э »
+
+    val float p Ͱ potenciaF є: 1.5, 4 :э »
+    write є: p :э » write є: nl :э »
+
+    for є: val int i Ͱ 0 » ʃ: i :ʅ < ʃ: 10 :ʅ » i++ :э ¿:
+        tabla ʃ: i :ʅ Ͱ є: i + 1 :э ^ 2 »
+    :?
+    promedioGlobal Ͱ promedio є: 4 :э »
+    write є: promedioGlobal :э » write є: nl :э »
+
+    r Ͱ profundidad є: 300 :э »
+    write є: r :э » write є: nl :э »
+
+    | primos menores que 30
+    for є: val int n Ͱ 0 » ʃ: n :ʅ < ʃ: 30 :ʅ » n++ :э ¿:
+        if є: esPrimo є: n :э :э ¿:
+            write є: n :э » write є: " " :э »
+        :?
+    :?
+    write є: nl :э »
+
+    | anidamiento de if dentro de while dentro de for
+    val int conteo Ͱ 0 »
+    for є: val int i Ͱ 1 » ʃ: i :ʅ <= ʃ: 4 :ʅ » i++ :э ¿:
+        val int j Ͱ i »
+        while є: ʃ: j :ʅ > ʃ: 0 :ʅ :э ¿:
+            if є: ʃ: j % 2 :ʅ == ʃ: 0 :ʅ :э ¿:
+                conteo Ͱ conteo + 10 »
+            :?
+            elif є: ʃ: j :ʅ == ʃ: 3 :ʅ :э ¿:
+                conteo Ͱ conteo + 100 »
+            :?
+            else ¿:
+                conteo++ »
+            :?
+            j-- »
+        :?
+    :?
+    write є: conteo :э » write є: nl :э »
+
+    | comparaciones de float con resultados de funciones
+    val boolean mayor Ͱ ʃ: potenciaF є: 2.0, 10 :э :ʅ > ʃ: 1000.0 :ʅ »
+    write є: mayor :э » write є: nl :э »
+:?

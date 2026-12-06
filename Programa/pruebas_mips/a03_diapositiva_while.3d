@@ -1,0 +1,22 @@
+n = 5
+k = 0
+1) t1 = j
+2) t2 = n
+3) t3 = t1 < t2
+4) if(t3) goto (6)
+5) goto (14)
+6) t4 = k
+7) t5 = t1 * 2
+8) t6 = t4 + t5
+9) k = t6
+10) m = t5
+11) t7 = t1 + 1
+12) j = t7
+13) goto (1)
+14)
+print j
+print "\n"
+print k
+print "\n"
+print m
+print "\n"

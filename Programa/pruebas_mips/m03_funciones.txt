@@ -1,0 +1,118 @@
+| ===== PRUEBA MIPS 3: funciones, parametros, recursion, globales y llamadas anidadas =====
+val int contador Ͱ 0 »
+val float escala Ͱ 1.5 »
+val string nl Ͱ "\n" »
+
+int suma є: int a, int b :э ¿:
+    return a + b »
+:?
+
+| recursion simple
+int factorial є: int n :э ¿:
+    if є: ʃ: n :ʅ <= ʃ: 1 :ʅ :э ¿:
+        return 1 »
+    :?
+    return n * factorial є: n - 1 :э »
+:?
+
+| recursion doble
+int fibonacci є: int n :э ¿:
+    if є: ʃ: n :ʅ < ʃ: 2 :ʅ :э ¿:
+        return n »
+    :?
+    return fibonacci є: n - 1 :э + fibonacci є: n - 2 :э »
+:?
+
+| mas de 4 parametros (no caben en $a0-$a3: van por la pila)
+int ponderado є: int a, int b, int c, int d, int e, int f :э ¿:
+    return a + є: b * 10 :э + є: c * 100 :э + є: d * 1000 :э + є: e * 10000 :э + є: f * 100000 :э »
+:?
+
+| parametros y retorno float, usando una global float
+float escalar є: float v, int veces :э ¿:
+    val float r Ͱ v »
+    for є: val int i Ͱ 1 » ʃ: i :ʅ < ʃ: veces :ʅ » i++ :э ¿:
+        r Ͱ r * escala »
+    :?
+    return r »
+:?
+
+boolean esPar є: int n :э ¿:
+    return ʃ: n % 2 :ʅ == ʃ: 0 :ʅ »
+:?
+
+char siguiente є: char c :э ¿:
+    if є: ʃ: c :ʅ == ʃ: 'a' :ʅ :э ¿:
+        return 'b' »
+    :?
+    return 'z' »
+:?
+
+| funcion que modifica una global y un parametro (el parametro es una copia)
+int contar є: int veces :э ¿:
+    while є: ʃ: veces :ʅ > ʃ: 0 :ʅ :э ¿:
+        contador++ »
+        veces-- »
+    :?
+    return contador »
+:?
+
+| parametro string
+int saludar є: string nombre :э ¿:
+    write є: "Hola " :э »
+    write є: nombre :э »
+    write є: nl :э »
+    return 0 »
+:?
+
+| return dentro de un ciclo
+int buscarMultiplo є: int base, int limite :э ¿:
+    for є: val int i Ͱ 1 » ʃ: i :ʅ <= ʃ: limite :ʅ » i++ :э ¿:
+        if є: ʃ: i % base :ʅ == ʃ: 0 :ʅ :э ¿:
+            return i »
+        :?
+    :?
+    return -1 »
+:?
+
+void principal є: :э ¿:
+    val int r »
+    r Ͱ suma є: 3, 4 :э »
+    write є: r :э » write є: nl :э »
+    r Ͱ factorial є: 6 :э »
+    write є: r :э » write є: nl :э »
+    r Ͱ fibonacci є: 15 :э »
+    write є: r :э » write є: nl :э »
+    r Ͱ ponderado є: 1, 2, 3, 4, 5, 6 :э »
+    write є: r :э » write є: nl :э »
+    | llamadas anidadas como argumentos
+    r Ͱ suma є: suma є: 1, 2 :э, factorial є: 4 :э :э »
+    write є: r :э » write є: nl :э »
+    val float v Ͱ escalar є: 2.0, 3 :э »
+    write є: v :э » write є: nl :э »
+    val boolean par Ͱ esPar є: 10 :э »
+    write є: par :э » write є: nl :э »
+    par Ͱ esPar є: 7 :э »
+    write є: par :э » write є: nl :э »
+    | char: parametro, retorno y comparacion
+    val char c Ͱ siguiente є: 'a' :э »
+    par Ͱ ʃ: c :ʅ == ʃ: 'b' :ʅ »
+    write є: par :э » write є: nl :э »
+    c Ͱ siguiente є: 'q' :э »
+    par Ͱ ʃ: c :ʅ == ʃ: 'z' :ʅ »
+    write є: par :э » write є: nl :э »
+    | el parametro es una copia: n no cambia aunque la funcion le reste
+    val int veces Ͱ 5 »
+    contar є: veces :э »
+    r Ͱ contar є: 2 :э »
+    write є: r :э » write є: nl :э »
+    write є: veces :э » write є: nl :э »
+    saludar є: "Gerny" :э »
+    r Ͱ buscarMultiplo є: 7, 30 :э »
+    write є: r :э » write є: nl :э »
+    r Ͱ buscarMultiplo є: 40, 30 :э »
+    write є: r :э » write є: nl :э »
+    | llamada como sentencia (se descarta el resultado)
+    factorial є: 3 :э »
+    write є: "fin" :э » write є: nl :э »
+:?

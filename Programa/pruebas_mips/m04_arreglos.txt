@@ -1,0 +1,79 @@
+| ===== PRUEBA MIPS 4: arreglos globales y locales, int y float, indices con expresiones =====
+val int datos ʃ:6:ʅ Ͱ ¿: 9, 4, 7, 1, 8, 2 :? »
+val float pesos ʃ:3:ʅ Ͱ ¿: 0.5, 1.5, 2.0 :? »
+val int vacio ʃ:4:ʅ »
+val string nl Ͱ "\n" »
+
+| suma los elementos del arreglo global
+int sumaDatos є: int n :э ¿:
+    val int total Ͱ 0 »
+    for є: val int i Ͱ 0 » ʃ: i :ʅ < ʃ: n :ʅ » i++ :э ¿:
+        total Ͱ total + datos ʃ: i :ʅ »
+    :?
+    return total »
+:?
+
+| ordenamiento burbuja sobre el arreglo global
+int ordenar є: int n :э ¿:
+    val int tmp »
+    for є: val int i Ͱ 0 » ʃ: i :ʅ < ʃ: n - 1 :ʅ » i++ :э ¿:
+        for є: val int j Ͱ 0 » ʃ: j :ʅ < ʃ: n - 1 - i :ʅ » j++ :э ¿:
+            if є: ʃ: datos ʃ: j :ʅ :ʅ > ʃ: datos ʃ: j + 1 :ʅ :ʅ :э ¿:
+                tmp Ͱ datos ʃ: j :ʅ »
+                datos ʃ: j :ʅ Ͱ datos ʃ: j + 1 :ʅ »
+                datos ʃ: j + 1 :ʅ Ͱ tmp »
+            :?
+        :?
+    :?
+    return 0 »
+:?
+
+| un arreglo local en una funcion recursiva: cada llamada tiene el suyo
+int local є: int nivel :э ¿:
+    val int propio ʃ:2:ʅ Ͱ ¿: 10, 20 :? »
+    propio ʃ: 0 :ʅ Ͱ propio ʃ: 0 :ʅ + nivel »
+    if є: ʃ: nivel :ʅ > ʃ: 0 :ʅ :э ¿:
+        local є: nivel - 1 :э »
+    :?
+    return propio ʃ: 0 :ʅ + propio ʃ: 1 :ʅ »
+:?
+
+void principal є: :э ¿:
+    val int r »
+    r Ͱ sumaDatos є: 6 :э »
+    write є: r :э » write є: nl :э »
+    ordenar є: 6 :э »
+    for є: val int i Ͱ 0 » ʃ: i :ʅ < ʃ: 6 :ʅ » i++ :э ¿:
+        write є: datos ʃ: i :ʅ :э »
+        write є: " " :э »
+    :?
+    write є: nl :э »
+
+    | arreglo float; ojo con la precedencia del enunciado: + va antes que *,
+    | asi que esto es (acumulado + pesos[i]) * 2.0
+    val float acumulado Ͱ 0.0 »
+    for є: val int i Ͱ 0 » ʃ: i :ʅ < ʃ: 3 :ʅ » i++ :э ¿:
+        acumulado Ͱ acumulado + pesos ʃ: i :ʅ * 2.0 »
+    :?
+    write є: acumulado :э » write є: nl :э »
+
+    | arreglo local con valores, indice con expresion y elemento dentro de otro indice
+    val int cuadrados ʃ:5:ʅ »
+    for є: val int i Ͱ 0 » ʃ: i :ʅ < ʃ: 5 :ʅ » i++ :э ¿:
+        cuadrados ʃ: i :ʅ Ͱ i * i »
+    :?
+    r Ͱ cuadrados ʃ: 2 + 2 :ʅ »
+    write є: r :э » write є: nl :э »
+    r Ͱ cuadrados ʃ: datos ʃ: 0 :ʅ + 1 :ʅ »
+    write є: r :э » write є: nl :э »
+
+    | arreglo global sin valores (queda en 0) y escritura
+    vacio ʃ: 3 :ʅ Ͱ 42 »
+    r Ͱ vacio ʃ: 0 :ʅ + vacio ʃ: 3 :ʅ »
+    write є: r :э » write є: nl :э »
+
+    | arreglo local en recursion
+    r Ͱ local є: 3 :э »
+    write є: r :э » write є: nl :э »
+
+:?
